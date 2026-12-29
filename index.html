@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://aditya9943.github.io/">
   <title>Aditya Patil · AI Platform & Backend Engineer</title>
   <link rel="icon" href="assets/favicon.ico">
-  <link rel="stylesheet" href="portfolio.css?v=ice-5">
+  <link rel="stylesheet" href="portfolio.css?v=ice-6">
   <script src="portfolio.js" defer></script>
 </head>
 <body>
@@ -66,83 +66,21 @@
         <div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>RAG</span><span>MCP</span><span>React</span><span>Groq API</span><span>Docker</span><span>Terraform</span></div>
       </div>
     </div>
-    <section class="architecture architecture-e2e" aria-labelledby="architecture-title">
-      <div class="diagram-heading arch-heading">
-        <div><h4 id="architecture-title">End-to-end platform architecture</h4><p>DeployMind AI · Modular monolith · Multi-tenant workspace</p></div>
-        <span class="arch-status"><span></span> Local runtime verified</span>
-      </div>
-      <div class="arch-body">
-        <div class="arch-section">
-          <h5 class="arch-layer-title">Client &amp; API entry</h5>
-          <div class="arch-entry" aria-label="Browser requests flow through the web proxy to the authenticated API">
-            <div class="arch-node"><span class="arch-type">CLIENT</span><strong>React web workspace</strong><small>Vite · Tailwind CSS<br>Employee builder, knowledge, chat &amp; workflows</small></div>
-            <span class="arch-arrow-side" aria-hidden="true">→</span>
-            <div class="arch-node"><span class="arch-type">WEB RUNTIME</span><strong>Nginx reverse proxy</strong><small>Serves frontend · routes /api<br>Containerized local environment</small></div>
-            <span class="arch-arrow-side" aria-hidden="true">→</span>
-            <div class="arch-node arch-highlight"><span class="arch-type">APPLICATION API</span><strong>Python / FastAPI</strong><small>Auth, workspace, employee, knowledge &amp; workflow endpoints</small></div>
-          </div>
-          <div class="arch-down" aria-hidden="true">↓</div>
-          <div class="arch-policy"><div class="arch-policy-title"><span aria-hidden="true">◇</span><strong>Security &amp; tenant boundary</strong></div><p>JWT &amp; session revocation · active company membership · RBAC · employee permissions · rate limits &amp; deadlines</p></div>
-          <div class="arch-down" aria-hidden="true">↓</div>
-          <h5 class="arch-layer-title">Backend services &amp; orchestration</h5>
-          <div class="arch-grid arch-services">
-            <div class="arch-node"><span class="arch-type">RESOURCE SERVICES</span><strong>Workspace &amp; employee lifecycle</strong><small>Company settings · templates · draft, preview, deploy &amp; pause · grants and integrations</small></div>
-            <div class="arch-node arch-highlight"><span class="arch-type">AGENT RUNTIME</span><strong>Execution policy &amp; router</strong><small>Load deployed employee · validate assigned resources · choose authorized RAG, MCP, Unified or text-only path</small></div>
-            <div class="arch-node"><span class="arch-type">SUPERVISED AUTOMATION</span><strong>Workflow engine &amp; worker</strong><small>Manual / scheduled triggers · conditions · independent approval · bounded handoff to employee runtime</small></div>
-          </div>
-          <div class="arch-branch" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="arch-grid arch-paths" aria-label="Authorized agent execution modes">
-            <div class="arch-node arch-path"><span class="arch-type">RAG MODE</span><strong>Knowledge retrieval</strong><p>Permission-filtered query → pgvector similarity search → relevant document chunks and source citations.</p></div>
-            <div class="arch-node arch-path"><span class="arch-type">MCP MODE</span><strong>Controlled tool execution</strong><p>Allowlist + schema validation → local MCP inventory tools or approved read-only integrations → filtered results.</p></div>
-            <div class="arch-node arch-path"><span class="arch-type">UNIFIED MODE</span><strong>Combined reasoning</strong><p>Decompose a question → request authorized knowledge and tool paths → combine evidence for synthesis.</p></div>
-          </div>
-          <div class="arch-branch arch-merge" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="arch-result">
-            <div class="arch-node arch-highlight"><span class="arch-type">EXTERNAL MODEL INFERENCE</span><strong>Groq · GPT-OSS 120B</strong><small>Grounded generation and synthesis · text-only requests may use direct inference · model cannot grant permissions</small></div>
-            <span class="arch-arrow-side" aria-hidden="true">→</span>
-            <div class="arch-node"><span class="arch-type">RESPONSE &amp; STATE</span><strong>Return answer to workspace</strong><small>Filtered output · available citations · persistent conversation history · execution and approval records</small></div>
-          </div>
-        </div>
-        <div class="arch-section arch-data">
-          <h5 class="arch-layer-title">Knowledge pipeline &amp; persistent data</h5>
-          <p class="arch-layer-note">Resource services index documents; retrieval, tools and workflows access only their authorized data.</p>
-          <div class="arch-entry arch-ingest" aria-label="Document ingestion pipeline">
-            <div class="arch-node"><span class="arch-type">INGEST</span><strong>PDF / TXT / CSV</strong><small>Tenant-owned files · pypdf parsing and page extraction</small></div>
-            <span class="arch-arrow-side" aria-hidden="true">→</span>
-            <div class="arch-node"><span class="arch-type">PROCESS</span><strong>Chunk &amp; embed</strong><small>Sentence Transformers · local MiniLM · 384-dimensional vectors</small></div>
-            <span class="arch-arrow-side" aria-hidden="true">→</span>
-            <div class="arch-node"><span class="arch-type">INDEX</span><strong>PostgreSQL + pgvector</strong><small>Document grants · tenant-filtered vector search</small></div>
-          </div>
-          <div class="arch-grid arch-stores">
-            <div class="arch-node"><span class="arch-type">RELATIONAL &amp; VECTOR DATABASE</span><strong>PostgreSQL 18</strong><small>Identity, memberships, employees, documents, inventory, conversations, workflows &amp; vectors</small></div>
-            <div class="arch-node"><span class="arch-type">PRIVATE FILE STORAGE</span><strong>Tenant documents</strong><small>Original uploaded files and document processing state; private access enforced by backend</small></div>
-            <div class="arch-node"><span class="arch-type">CONTROL &amp; AUDIT</span><strong>Durable execution records</strong><small>Workflow state, approval history, permitted metrics &amp; protected audit events</small></div>
-          </div>
-          <div class="arch-security-note"><strong>Database enforcement:</strong> PostgreSQL row-level security · transaction-local company context · composite company keys · separate least-privilege roles</div>
-        </div>
-        <div class="arch-section arch-delivery">
-          <h5 class="arch-layer-title">Delivery &amp; cloud deployment</h5>
-          <div class="arch-deploy-grid">
-            <div class="arch-deploy-card">
-              <span class="arch-deploy-status verified">Locally verified</span>
-              <strong>Containerized application &amp; CI</strong>
-              <div class="arch-mini-flow"><span>GitHub Actions</span><b>→</b><span>Build · test · scan</span><b>→</b><span>Docker Compose</span></div>
-              <p>Nginx web container · FastAPI API · PostgreSQL · private runtime state. Hosted verification on a private revision; no production deployment claimed.</p>
-            </div>
-            <div class="arch-deploy-card arch-planned">
-              <span class="arch-deploy-status planned">Planned · not provisioned</span>
-              <strong>AWS infrastructure · Terraform</strong>
-              <div class="arch-mini-flow"><span>Private EC2 via SSM</span><b>→</b><span>Docker Compose</span><b>→</b><span>Encrypted EBS</span></div>
-              <p>Future managed option: ALB → ECS Fargate → private RDS / pgvector, private document storage, CloudWatch and managed secrets.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="diagram-footer arch-footer">
-        <div><strong>555</strong><span>Local application checks passed</span></div>
-        <div><strong>571</strong><span>Hosted CI checks on a private revision</span></div>
-        <div><strong>V1.0</strong><span>AWS deployment remains planned</span></div>
-      </div>
+    <section class="project-details" aria-labelledby="architecture-title">
+      <header class="project-details-heading">
+        <h4 id="architecture-title">Technical details</h4>
+        <p>DeployMind AI is a multi-tenant, modular monolith with a locally verified runtime.</p>
+      </header>
+      <dl class="project-details-list">
+        <div class="project-detail-row"><dt>Frontend &amp; backend</dt><dd>React, Vite and Tailwind CSS power the workspace, employee builder, knowledge management, chat and workflows. Nginx serves the frontend and routes API requests to Python/FastAPI, which handles authentication and the application services.</dd></div>
+        <div class="project-detail-row"><dt>AI employee platform</dt><dd>Organizations manage company settings, employee templates, custom instructions, knowledge and approved tools. Employees support draft, preview, deployment and pause states, with execution policies based on assigned resources and permissions.</dd></div>
+        <div class="project-detail-row"><dt>AI orchestration</dt><dd>RAG uses permission-filtered pgvector similarity search and document citations. MCP runs validated, allowlisted tools and filters their results. Unified execution combines knowledge and tool evidence; Groq GPT-OSS 120B generates grounded responses, including text-only interactions. Conversation history and execution records are persisted.</dd></div>
+        <div class="project-detail-row"><dt>Knowledge &amp; data</dt><dd>PDF, TXT and CSV documents are parsed, chunked and indexed with local MiniLM embeddings (384 dimensions). PostgreSQL 18 and pgvector store memberships, employee configuration, document vectors, inventory, conversations and workflow records. Tenant documents and protected audit events are stored privately.</dd></div>
+        <div class="project-detail-row"><dt>Security &amp; isolation</dt><dd>JWT authentication, session revocation, role-based access control, active company membership and employee-specific permissions protect API execution. PostgreSQL row-level security, tenant-scoped transactions, composite company keys and least-privilege database roles enforce isolation. Rate limits and execution deadlines restrict resource usage.</dd></div>
+        <div class="project-detail-row"><dt>Workflow automation</dt><dd>A supervised workflow engine supports manual and scheduled triggers, conditional steps, independent human approvals, controlled handoff between employees, cancellation and durable execution history.</dd></div>
+        <div class="project-detail-row"><dt>DevOps &amp; verification</dt><dd>Docker Compose runs the Nginx, FastAPI and PostgreSQL environment locally. GitHub Actions implements builds, tests and security scanning. <strong>555 local application checks passed</strong>; a private revision also passed <strong>571 hosted CI checks</strong>.</dd></div>
+        <div class="project-detail-row"><dt>AWS cloud deployment</dt><dd><span class="project-details-planned">Planned · not provisioned</span> Terraform defines a private EC2 demo accessed via SSM, with Docker Compose and encrypted EBS. A future managed option includes ALB, ECS Fargate, private RDS with pgvector, private document storage, CloudWatch and managed secrets.</dd></div>
+      </dl>
     </section>
   </article>
   <div class="other-heading"><h3>More projects</h3><div class="filters" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ai" aria-pressed="false">AI / ML</button><button type="button" data-filter="backend" aria-pressed="false">Backend / Web</button></div></div>
