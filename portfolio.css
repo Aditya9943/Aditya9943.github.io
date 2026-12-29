@@ -177,7 +177,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
 /* Technical bento panels */
 .expertise-section{width:min(var(--max),calc(100% - 72px));margin-inline:auto}
 .expertise-section>.wrapper{width:100%}
-.skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .skill-card{min-width:0;background:linear-gradient(140deg,#ffffffdb,#e5f1fade);box-shadow:0 4px 15px #86a9bf1a,inset 0 0 0 1px #d3e4ef88;border:1px solid #fff;border-radius:15px;padding:19px}
 .skill-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;color:#3d81bb;background:linear-gradient(130deg,#ffffff,#d7e9fa);border:1px solid #fff;box-shadow:0 3px 12px #86accb35,inset 0 0 0 1px #bbd5eb8a;font-size:23px;font-weight:800;margin-bottom:14px}
 .code-icon{font:800 16px/1 monospace}
