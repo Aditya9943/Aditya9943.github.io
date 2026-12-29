@@ -58,9 +58,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
 .availability{display:inline-flex;align-items:center;gap:9px;color:#375a74;font-size:12px;font-weight:700;border:1px solid #b3ccdc80;border-radius:50px;background:#ffffffbb;padding:7px 13px;margin:0 0 24px;box-shadow:inset 0 1px 1px #fff,0 3px 10px #94b6cc14}
 .availability>span,.pulse,.project-status span{width:8px;height:8px;border-radius:50%;background:#46a7d2;box-shadow:0 0 0 4px #7ec3e426;display:inline-block;flex-shrink:0}
 .hero-intro{color:#4b6b82;font-size:15px;font-weight:600;margin:0 0 8px;letter-spacing:.02em}
-.hero h1{font-family:"Arial Black","Segoe UI",Arial,sans-serif;font-weight:900;font-size:clamp(70px,8.7vw,121px);letter-spacing:-.045em;line-height:.88;margin:0 0 25px;color:#3f647f}
-.hero h1>span{display:block;width:max-content;max-width:100%;background:linear-gradient(180deg,#21405a 0%,#7f9caf 15%,#e3edf6 27%,#b4ccdc 36%,#526f85 49%,#1c3d58 52%,#6d8da4 56%,#e6f1fa 70%,#91afc3 84%,#375773 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.7px #66859b;filter:drop-shadow(1px 2px 1px #fff) drop-shadow(0 4px 3px #8aa7be4d)}
-.hero h1 .name-period{color:#398fc7;-webkit-text-fill-color:#398fc7;-webkit-text-stroke:0}
+.hero h1{font-family:"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:780;font-size:clamp(50px,6.2vw,84px);letter-spacing:-.055em;line-height:1.03;margin:0 0 22px;color:#193d58}
 .hero-role{color:#1e3e57;font-size:clamp(16px,1.8vw,23px);font-weight:760;letter-spacing:-.025em;margin:0 0 12px}
 .hero-description{max-width:490px;font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 27px}
 .hero-actions,.contact-actions{display:flex;gap:11px;flex-wrap:wrap}
@@ -222,7 +220,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
 @media(max-width:1050px){
   .wrapper,.nav-inner,.expertise-section,.contact-section{width:calc(100% - 46px)}
   .hero{padding:40px 35px;gap:26px;min-height:510px}
-  .hero h1{font-size:clamp(64px,9vw,100px)}
+  .hero h1{font-size:clamp(49px,6.3vw,74px)}
   .section{padding:29px 26px 30px}
   .project-grid,.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .project-image,.project-visual{height:180px}
@@ -248,7 +246,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
   .header nav a{padding:10px 12px}
   .header .nav-resume{margin:2px 0}
   .hero{margin-top:5px;padding:29px 24px 40px;border-radius:22px;grid-template-columns:1fr;min-height:0;gap:32px}
-  .hero h1{font-size:clamp(65px,16vw,104px);margin-bottom:20px}
+  .hero h1{font-size:clamp(48px,9vw,70px);margin-bottom:20px}
   .availability{font-size:10px;margin-bottom:18px;padding:6px 9px}
   .hero-role{font-size:19px}
   .hero-description{font-size:14px;margin-bottom:21px}
@@ -297,7 +295,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
 }
 @media(max-width:490px){
   .hero{padding-inline:18px}
-  .hero h1{font-size:clamp(57px,15.3vw,79px)}
+  .hero h1{font-size:clamp(43px,11vw,56px)}
   .hero-actions .button{padding:11px 13px;gap:9px}
   .project-grid,.skill-grid{grid-template-columns:1fr}
   .project-image,.project-visual{height:170px}
@@ -314,7 +312,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
   .contact-inner h2{font-size:34px}
 }
 @media(max-width:350px){
- .hero h1{font-size:50px}
+ .hero h1{font-size:40px}
  .hero-role{font-size:17px}
  .metrics strong{font-size:24px}
  .metric-icon{display:none}
@@ -328,4 +326,4 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
  .button{padding:10px 13px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media(forced-colors:active){.hero h1>span{background:none;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none}.primary{border:2px solid ButtonText}}
+@media(forced-colors:active){.hero h1{color:CanvasText}.primary{border:2px solid ButtonText}}
