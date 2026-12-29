@@ -386,3 +386,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #397ec9;outline-offset:4p
   .arch-footer span{margin:0}
 }
 @media(max-width:350px){.architecture-e2e{padding:11px}.arch-status{white-space:normal}}
+
+/* Simple project information, no architecture diagram. */
+.project-details{min-width:0;border-top:1px solid var(--line);padding-top:23px}
+.project-details-heading h4{color:var(--heading);font-size:clamp(21px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;margin:0 0 4px;font-weight:760}
+.project-details-heading p{margin:0 0 11px;color:var(--muted);font-size:13px;line-height:1.55}
+.project-details-list{margin:0}
+.project-detail-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3.8fr);gap:20px;border-top:1px solid var(--line);padding:13px 0}
+.project-detail-row:first-child{border-top:0}
+.project-detail-row:last-child{padding-bottom:0}
+.project-detail-row dt{font-size:14px;line-height:1.5;color:#284e6b;font-weight:740}
+.project-detail-row dd{font-size:13px;line-height:1.65;color:var(--muted);margin:0;min-width:0;overflow-wrap:anywhere}
+.project-detail-row dd strong{color:#254d6c;font-weight:700}
+.project-details-planned{display:inline-block;padding:2px 7px;border:1px solid #bccfdf;background:#edf6fc;border-radius:5px;margin-right:4px;font-weight:650;font-size:10px;color:#42657f;white-space:nowrap}
+@media(max-width:650px){.project-details{padding-top:17px}.project-detail-row{grid-template-columns:1fr;gap:4px;padding:12px 0}.project-detail-row dt{font-size:14px}.project-detail-row dd{font-size:13px}}
